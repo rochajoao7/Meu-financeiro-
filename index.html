@@ -10,16 +10,14 @@
       --bg: #0d1117;
       --surface: #161b22;
       --surface-2: #1f2630;
-      --surface-3: #28313e;
       --border: #30363d;
       --text: #f0f6fc;
       --text-muted: #8b949e;
       --primary: #58a6ff;
-      --primary-bg: rgba(88, 166, 255, 0.14);
+      --primary-bg: rgba(88, 166, 255, 0.16);
       --green: #3fb950;
-      --green-bg: rgba(63, 185, 80, 0.14);
+      --green-bg: rgba(63, 185, 80, 0.15);
       --red: #f85149;
-      --red-bg: rgba(248, 81, 73, 0.14);
       --gold: #d29922;
       --gold-bg: rgba(210, 153, 34, 0.16);
       --purple: #bc8cff;
@@ -34,29 +32,27 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
 
-    body {
+    html, body {
       background-color: var(--bg);
       color: var(--text);
       min-height: 100vh;
-      padding-top: 64px;
-      padding-bottom: 84px;
       overflow-x: hidden;
     }
 
-    /* HEADER FIXO */
-    header {
-      position: fixed;
+    /* TOPO FIXO INTEGRADO (CABEÇALHO + NAVEGAÇÃO DAS 4 PÁGINAS) */
+    .top-shell {
+      position: sticky;
       top: 0;
-      left: 0;
-      right: 0;
-      height: 60px;
-      background: rgba(22, 27, 34, 0.96);
+      z-index: 100;
+      background: var(--surface);
       border-bottom: 1px solid var(--border);
+    }
+
+    .top-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 14px;
-      z-index: 100;
+      padding: 10px 14px 8px 14px;
     }
 
     .brand {
@@ -65,12 +61,10 @@
       gap: 8px;
       font-weight: 700;
       font-size: 1.05rem;
-      letter-spacing: -0.2px;
     }
 
     .brand .heart {
       color: var(--red);
-      font-size: 1.1rem;
     }
 
     .status-pill {
@@ -119,32 +113,56 @@
       font-size: 1rem;
     }
 
-    .icon-btn:active {
-      transform: scale(0.95);
+    /* BARRA DE NAVEGAÇÃO DAS 4 PÁGINAS (SEMPRE VISÍVEL NO TOPO) */
+    .pages-nav {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      padding: 4px 10px 10px 10px;
+      background: var(--surface);
     }
 
-    /* CONTAINER PRINCIPAL */
+    .page-tab-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 8px 4px;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .page-tab-btn .ico {
+      font-size: 1rem;
+    }
+
+    .page-tab-btn.active {
+      background: var(--primary-bg);
+      color: var(--primary);
+      border-color: rgba(88, 166, 255, 0.45);
+    }
+
+    /* CONTEÚDO */
     main {
       max-width: 640px;
       margin: 0 auto;
-      padding: 12px 14px;
+      padding: 12px 14px 48px 14px;
     }
 
     .page {
       display: none;
-      animation: fadeIn 0.18s ease;
     }
 
     .page.active {
       display: block;
     }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* CARDS E TIPOGRAFIA */
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -154,12 +172,12 @@
     }
 
     .card-title {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       text-transform: uppercase;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.4px;
       color: var(--text-muted);
-      margin-bottom: 6px;
-      font-weight: 600;
+      margin-bottom: 8px;
+      font-weight: 700;
     }
 
     .hero-card {
@@ -170,7 +188,6 @@
     .big-value {
       font-size: 1.85rem;
       font-weight: 800;
-      letter-spacing: -0.5px;
       margin: 4px 0;
     }
 
@@ -216,7 +233,7 @@
     .text-primary { color: var(--primary); }
     .text-purple { color: var(--purple); }
 
-    /* SUB-ABAS INTERNAS (PÁGINA 1) */
+    /* SUB-ABAS PÁGINA 1 */
     .sub-tabs {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -252,7 +269,7 @@
       display: block;
     }
 
-    /* FORMULÁRIOS */
+    /* INPUTS E BOTÕES */
     .form-group {
       margin-bottom: 10px;
     }
@@ -300,10 +317,6 @@
       gap: 6px;
     }
 
-    .btn:active {
-      transform: scale(0.98);
-    }
-
     .btn-primary {
       background: var(--primary);
       color: #08121e;
@@ -320,7 +333,7 @@
       border: 1px solid var(--border);
     }
 
-    /* LISTAS E PLANILHA MODERNA (PÁGINA 2) */
+    /* PLANILHA MODERNA (PÁGINA 2) */
     .filter-bar {
       display: flex;
       gap: 6px;
@@ -376,23 +389,19 @@
     }
 
     table.modern-sheet tr:nth-child(even) {
-      background: rgba(255, 255, 255, 0.015);
-    }
-
-    table.modern-sheet tr:last-child td {
-      border-bottom: none;
+      background: rgba(255, 255, 255, 0.02);
     }
 
     .badge {
       display: inline-block;
-      padding: 2px 7px;
+      padding: 2px 6px;
       border-radius: 6px;
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       font-weight: 700;
     }
 
     .badge-fixo {
-      background: rgba(188, 140, 255, 0.15);
+      background: rgba(188, 140, 255, 0.16);
       color: var(--purple);
     }
 
@@ -402,9 +411,9 @@
     }
 
     .pay-toggle {
-      padding: 5px 9px;
+      padding: 5px 8px;
       border-radius: 7px;
-      font-size: 0.73rem;
+      font-size: 0.72rem;
       font-weight: 700;
       border: 1px solid;
       cursor: pointer;
@@ -494,7 +503,7 @@
       background: var(--primary);
     }
 
-    /* CALENDÁRIO E NOTAS (PÁGINA 4) */
+    /* CALENDÁRIO & NOTAS (PÁGINA 4) */
     .cal-header {
       display: flex;
       justify-content: space-between;
@@ -592,7 +601,6 @@
       border-radius: 10px;
       padding: 10px 12px;
       margin-top: 8px;
-      position: relative;
     }
 
     .note-card.small {
@@ -622,47 +630,11 @@
       margin-bottom: 4px;
     }
 
-    /* NAVEGAÇÃO INFERIOR (4 PÁGINAS) */
-    nav.bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      height: 68px;
-      background: rgba(22, 27, 34, 0.98);
-      border-top: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      z-index: 100;
-    }
-
-    .nav-btn {
-      background: transparent;
-      border: none;
-      color: var(--text-muted);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      font-size: 0.72rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .nav-btn .nav-ico {
-      font-size: 1.2rem;
-    }
-
-    .nav-btn.active {
-      color: var(--primary);
-    }
-
-    /* MODAL BACKUP / EDIÇÃO */
+    /* MODAIS */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.75);
+      background: rgba(0, 0, 0, 0.78);
       display: none;
       align-items: center;
       justify-content: center;
@@ -708,30 +680,51 @@
       text-align: center;
       color: var(--text-muted);
       font-size: 0.82rem;
-      padding: 16px 0;
+      padding: 14px 0;
     }
   </style>
 </head>
 <body>
 
-  <!-- CABEÇALHO GLOBAL -->
-  <header>
-    <div class="brand">
-      <span>Meu Financeiro <span class="heart">♥</span></span>
-      <span id="connStatus" class="status-pill">
-        <span class="status-dot"></span>
-        <span id="connText">Online</span>
-      </span>
+  <!-- TOPO FIXO COM AS 4 PÁGINAS VISÍVEIS -->
+  <div class="top-shell">
+    <div class="top-bar">
+      <div class="brand">
+        <span>Meu Financeiro <span class="heart">♥</span></span>
+        <span id="connStatus" class="status-pill">
+          <span class="status-dot"></span>
+          <span id="connText">Online</span>
+        </span>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" id="btnPrivacy" title="Ocultar/Mostrar Valores" onclick="togglePrivacy()">👁️</button>
+        <button class="icon-btn" title="Backup e Dados" onclick="openBackupModal()">💾</button>
+      </div>
     </div>
-    <div class="header-actions">
-      <button class="icon-btn" id="btnPrivacy" title="Ocultar/Mostrar Valores" onclick="togglePrivacy()">👁️</button>
-      <button class="icon-btn" title="Backup e Dados" onclick="openBackupModal()">💾</button>
-    </div>
-  </header>
+
+    <nav class="pages-nav">
+      <button class="page-tab-btn active" onclick="switchPage('home', this)">
+        <span class="ico">🏠</span>
+        <span>1. Início</span>
+      </button>
+      <button class="page-tab-btn" onclick="switchPage('sheet', this)">
+        <span class="ico">📊</span>
+        <span>2. Planilha</span>
+      </button>
+      <button class="page-tab-btn" onclick="switchPage('charts', this)">
+        <span class="ico">🍩</span>
+        <span>3. Gráficos</span>
+      </button>
+      <button class="page-tab-btn" onclick="switchPage('calendar', this)">
+        <span class="ico">📅</span>
+        <span>4. Agenda</span>
+      </button>
+    </nav>
+  </div>
 
   <main>
     <!-- ==========================================
-         PÁGINA 1: INÍCIO & BLOCO 1 (GANHOS / 10% / LIMITE)
+         PÁGINA 1: INÍCIO & BLOCO 1
          ========================================== -->
     <section id="page-home" class="page active">
       <div class="card hero-card">
@@ -754,14 +747,12 @@
         </div>
       </div>
 
-      <!-- ABAS PRÓPRIAS DAS FUNÇÕES DO BLOCO 1 -->
       <div class="sub-tabs">
-        <button class="sub-tab-btn active" onclick="switchSubTab('ganhos', this)">1. Ganhos</button>
-        <button class="sub-tab-btn" onclick="switchSubTab('retencao', this)">2. 10% Meu</button>
-        <button class="sub-tab-btn" onclick="switchSubTab('calculo', this)">3. Saldo Livre</button>
+        <button class="sub-tab-btn active" onclick="switchSubTab('ganhos', this)">Ganhos</button>
+        <button class="sub-tab-btn" onclick="switchSubTab('retencao', this)">10% Meu</button>
+        <button class="sub-tab-btn" onclick="switchSubTab('calculo', this)">Saldo Livre</button>
       </div>
 
-      <!-- ABA 1.1: GANHO FIXO + EXTRAS -->
       <div id="sub-ganhos" class="sub-panel active">
         <div class="card">
           <div class="card-title">Ganho Fixo Mensal</div>
@@ -787,16 +778,15 @@
         </div>
       </div>
 
-      <!-- ABA 1.2: RETENÇÃO DE 10% -->
       <div id="sub-retencao" class="sub-panel">
         <div class="card">
           <div class="card-title">Meu Pagamento pelo Mês Trabalhado (10%)</div>
           <div class="big-value text-gold" id="retainedMonthDetail">R$ 0,00</div>
           <p style="font-size:0.82rem; color:var(--text-muted); margin-top:4px;">
-            Calculado automaticamente sobre 10% de tudo que você ganha (Fixo + Extras). Esse valor é protegido e já descontado do seu Saldo Livre.
+            Separado automaticamente sobre 10% do total ganho (Fixo + Extras) e já descontado do Saldo Livre.
           </p>
           <div class="sub-row">
-            <span>Acumulado Histórico (Meses anteriores + atual):</span>
+            <span>Acumulado Histórico:</span>
             <strong class="text-gold" id="retainedTotalAccum">R$ 0,00</strong>
           </div>
           <div style="margin-top:12px;">
@@ -805,10 +795,9 @@
         </div>
       </div>
 
-      <!-- ABA 1.3: DETALHAMENTO DO SALDO LIVRE E LIMITE DIÁRIO -->
       <div id="sub-calculo" class="sub-panel">
         <div class="card">
-          <div class="card-title">Transparência do Saldo Livre Real</div>
+          <div class="card-title">Detalhamento do Saldo Livre Real</div>
           <div class="list-item">
             <span>(+) Ganho Fixo + Extras</span>
             <strong class="text-green" id="calcEarned">R$ 0,00</strong>
@@ -829,9 +818,6 @@
             <strong>(=) Saldo Livre Restante</strong>
             <strong class="text-primary" id="calcFreeFinal">R$ 0,00</strong>
           </div>
-          <p style="font-size:0.78rem; color:var(--text-muted); margin-top:10px;">
-            O limite sugerido divide seu Saldo Livre pelos dias restantes até o fim do mês. Se economizar hoje, o limite de amanhã sobe!
-          </p>
         </div>
       </div>
     </section>
@@ -846,8 +832,8 @@
           <div>
             <label>Tipo de Lançamento</label>
             <select id="expType">
-              <option value="diario">Diário (Variável - Abate na hora)</option>
-              <option value="fixo">Fixo Mensal (Manual - Botão Pago)</option>
+              <option value="diario">Diário (Abate na hora)</option>
+              <option value="fixo">Fixo Mensal (Botão Pago)</option>
             </select>
           </div>
           <div>
@@ -875,14 +861,12 @@
         <button class="btn btn-primary" onclick="addExpense()">+ Inserir na Planilha</button>
       </div>
 
-      <!-- FILTROS DA PLANILHA -->
       <div class="filter-bar">
         <button class="chip active" onclick="setSheetFilter('todos', this)">Todos</button>
-        <button class="chip" onclick="setSheetFilter('fixo', this)">Fixos (Mensais)</button>
+        <button class="chip" onclick="setSheetFilter('fixo', this)">Fixos</button>
         <button class="chip" onclick="setSheetFilter('diario', this)">Diários</button>
       </div>
 
-      <!-- TABELA ESTILO EXCEL MODERNO -->
       <div class="sheet-wrap">
         <table class="modern-sheet">
           <thead>
@@ -898,4 +882,653 @@
         </table>
       </div>
       <p style="font-size:0.74rem; color:var(--text-muted); margin-top:8px; text-align:center;">
-        Contas Fixas só descontam do Saldo Livre quando você toca em <strong>Pendente → Pago ✓</strong> e são renov
+        Contas Fixas só abatem do Saldo Livre ao tocar em <strong>Pendente → Pago ✓</strong> e são mantidas automaticamente na virada do mês.
+      </p>
+    </section>
+
+    <!-- ==========================================
+         PÁGINA 3: RESUMO E GRÁFICOS
+         ========================================== -->
+    <section id="page-charts" class="page">
+      <div class="grid-2">
+        <div class="mini-card">
+          <div class="label">Total Ganho</div>
+          <div class="val text-green" id="chartEarned">R$ 0,00</div>
+        </div>
+        <div class="mini-card">
+          <div class="label">10% Retido</div>
+          <div class="val text-gold" id="chartRetained">R$ 0,00</div>
+        </div>
+        <div class="mini-card">
+          <div class="label">Contas Fixas Pagas</div>
+          <div class="val text-purple" id="chartFixed">R$ 0,00</div>
+        </div>
+        <div class="mini-card">
+          <div class="label">Gastos Diários</div>
+          <div class="val text-red" id="chartDaily">R$ 0,00</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Distribuição do Dinheiro no Mês</div>
+        <div class="donut-container" id="donutArea"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Gastos por Categoria (Pagos)</div>
+        <div id="categoryBars"></div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         PÁGINA 4: CALENDÁRIO & NOTAS (P / M / G)
+         ========================================== -->
+    <section id="page-calendar" class="page">
+      <div class="card">
+        <div class="cal-header">
+          <button class="icon-btn" onclick="changeCalMonth(-1)">◀</button>
+          <strong id="calMonthTitle" style="text-transform:capitalize;">Mês / Ano</strong>
+          <button class="icon-btn" onclick="changeCalMonth(1)">▶</button>
+        </div>
+        <div class="cal-grid" id="calGrid"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Notas do dia: <span id="selectedDateLabel" class="text-primary">--/--/----</span></div>
+        
+        <label>Tamanho da Nota:</label>
+        <div class="size-selector">
+          <button class="size-btn active" onclick="selectNoteSize('small', this)">Pequena</button>
+          <button class="size-btn" onclick="selectNoteSize('medium', this)">Média</button>
+          <button class="size-btn" onclick="selectNoteSize('large', this)">Grande</button>
+        </div>
+
+        <div class="form-group">
+          <textarea id="noteInput" rows="2" placeholder="Escreva sua anotação para este dia..."></textarea>
+        </div>
+        <button class="btn btn-primary" onclick="addDayNote()">+ Salvar Nota no Dia</button>
+
+        <div id="dayNotesList" style="margin-top:10px;"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL DE BACKUP -->
+  <div id="backupModal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-head">
+        <span>Backup Offline & Dados</span>
+        <button class="icon-btn" onclick="closeBackupModal()">✕</button>
+      </div>
+      <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:12px;">
+        Dados salvos offline no celular. Exporte uma cópia de segurança sempre que quiser.
+      </p>
+      <div class="form-group">
+        <button class="btn btn-primary" onclick="exportBackup()">⬇ Exportar Backup (.json)</button>
+      </div>
+      <div class="form-group">
+        <label>Restaurar Backup (.json):</label>
+        <input type="file" id="importFile" accept=".json" onchange="importBackup(event)" />
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DE EDIÇÃO -->
+  <div id="editModal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-head">
+        <span>Editar Lançamento</span>
+        <button class="icon-btn" onclick="closeEditModal()">✕</button>
+      </div>
+      <input type="hidden" id="editExpId" />
+      <div class="form-group">
+        <label>Descrição</label>
+        <input type="text" id="editExpDesc" />
+      </div>
+      <div class="row-2 form-group">
+        <div>
+          <label>Valor (R$)</label>
+          <input type="number" id="editExpAmount" step="0.01" />
+        </div>
+        <div>
+          <label>Categoria</label>
+          <select id="editExpCat">
+            <option value="Alimentação">Alimentação</option>
+            <option value="Contas">Contas / Casa</option>
+            <option value="Transporte">Transporte</option>
+            <option value="Lazer">Lazer</option>
+            <option value="Saúde">Saúde</option>
+            <option value="Outros">Outros</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn btn-green" onclick="saveEditExpense()">Salvar Alterações</button>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'meu_financeiro_v1_data';
+
+    function getCurrentMonthKey() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+    }
+
+    function getTodayISO() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    let state = {
+      activeMonth: getCurrentMonthKey(),
+      privacyMode: false,
+      fixedIncome: 0,
+      extraIncomes: [],
+      expenses: [],
+      retainedAccumulated: 0,
+      lastConsolidatedMonth: '',
+      notes: {}
+    };
+
+    let currentSheetFilter = 'todos';
+    let calViewDate = new Date();
+    let selectedDateISO = getTodayISO();
+    let selectedNoteSize = 'small';
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          state = { ...state, ...JSON.parse(raw) };
+        }
+      } catch (e) {}
+      checkMonthRollover();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function checkMonthRollover() {
+      const nowMonth = getCurrentMonthKey();
+      if (state.activeMonth !== nowMonth) {
+        const renewedFixed = state.expenses
+          .filter(item => item.type === 'fixo')
+          .map(item => ({ ...item, paid: false, date: getTodayISO() }));
+        state.expenses = renewedFixed;
+        state.extraIncomes = [];
+        state.activeMonth = nowMonth;
+        saveState();
+      }
+    }
+
+    function formatMoney(val) {
+      if (state.privacyMode) return 'R$ ••••';
+      const num = Number(val) || 0;
+      return num.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    function togglePrivacy() {
+      state.privacyMode = !state.privacyMode;
+      document.getElementById('btnPrivacy').textContent = state.privacyMode ? '🙈' : '👁️';
+      saveState();
+      renderAll();
+    }
+
+    function switchPage(pageId, btn) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById('page-' + pageId).classList.add('active');
+      document.querySelectorAll('.page-tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderAll();
+    }
+
+    function switchSubTab(subId, btn) {
+      document.querySelectorAll('.sub-panel').forEach(p => p.classList.remove('active'));
+      document.getElementById('sub-' + subId).classList.add('active');
+      document.querySelectorAll('.sub-tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function getTotals() {
+      const extrasSum = state.extraIncomes.reduce((acc, i) => acc + Number(i.amount), 0);
+      const totalEarned = Number(state.fixedIncome) + extrasSum;
+      const retained10 = totalEarned * 0.10;
+      const fixedPaid = state.expenses
+        .filter(e => e.type === 'fixo' && e.paid)
+        .reduce((acc, e) => acc + Number(e.amount), 0);
+      const dailySpent = state.expenses
+        .filter(e => e.type === 'diario')
+        .reduce((acc, e) => acc + Number(e.amount), 0);
+      const freeBalance = totalEarned - retained10 - fixedPaid - dailySpent;
+
+      const now = new Date();
+      const lastDayOfMonth = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
+      const daysLeft = Math.max(1, lastDayOfMonth - now.getDate() + 1);
+      const dailyLimit = freeBalance > 0 ? freeBalance / daysLeft : 0;
+
+      return { totalEarned, retained10, fixedPaid, dailySpent, freeBalance, daysLeft, dailyLimit };
+    }
+
+    function saveFixedIncome() {
+      const val = parseFloat(document.getElementById('fixedIncomeInput').value);
+      state.fixedIncome = isNaN(val) || val < 0 ? 0 : val;
+      saveState();
+      renderAll();
+    }
+
+    function addExtraIncome() {
+      const desc = document.getElementById('extraDesc').value.trim() || 'Ganho Extra';
+      const amount = parseFloat(document.getElementById('extraAmount').value);
+      if (isNaN(amount) || amount <= 0) return;
+      state.extraIncomes.unshift({ id: Date.now().toString(), desc, amount, date: getTodayISO() });
+      document.getElementById('extraDesc').value = '';
+      document.getElementById('extraAmount').value = '';
+      saveState();
+      renderAll();
+    }
+
+    function removeExtraIncome(id) {
+      state.extraIncomes = state.extraIncomes.filter(i => i.id !== id);
+      saveState();
+      renderAll();
+    }
+
+    function consolidateMonthRetention() {
+      const { retained10 } = getTotals();
+      if (retained10 <= 0) return;
+      if (state.lastConsolidatedMonth === state.activeMonth) {
+        alert('Os 10% deste mês já foram somados ao seu acumulado!');
+        return;
+      }
+      state.retainedAccumulated += retained10;
+      state.lastConsolidatedMonth = state.activeMonth;
+      saveState();
+      renderAll();
+    }
+
+    function addExpense() {
+      const type = document.getElementById('expType').value;
+      const category = document.getElementById('expCat').value;
+      const desc = document.getElementById('expDesc').value.trim();
+      const amount = parseFloat(document.getElementById('expAmount').value);
+      if (!desc || isNaN(amount) || amount <= 0) return;
+
+      state.expenses.unshift({
+        id: Date.now().toString(),
+        desc,
+        amount,
+        type,
+        category,
+        paid: type === 'diario',
+        date: getTodayISO()
+      });
+
+      document.getElementById('expDesc').value = '';
+      document.getElementById('expAmount').value = '';
+      saveState();
+      renderAll();
+    }
+
+    function toggleExpensePaid(id) {
+      const item = state.expenses.find(e => e.id === id);
+      if (item) {
+        item.paid = !item.paid;
+        saveState();
+        renderAll();
+      }
+    }
+
+    function deleteExpense(id) {
+      state.expenses = state.expenses.filter(e => e.id !== id);
+      saveState();
+      renderAll();
+    }
+
+    function openEditModal(id) {
+      const item = state.expenses.find(e => e.id === id);
+      if (!item) return;
+      document.getElementById('editExpId').value = item.id;
+      document.getElementById('editExpDesc').value = item.desc;
+      document.getElementById('editExpAmount').value = item.amount;
+      document.getElementById('editExpCat').value = item.category;
+      document.getElementById('editModal').classList.add('open');
+    }
+
+    function closeEditModal() {
+      document.getElementById('editModal').classList.remove('open');
+    }
+
+    function saveEditExpense() {
+      const id = document.getElementById('editExpId').value;
+      const item = state.expenses.find(e => e.id === id);
+      if (!item) return;
+      const desc = document.getElementById('editExpDesc').value.trim();
+      const amount = parseFloat(document.getElementById('editExpAmount').value);
+      const category = document.getElementById('editExpCat').value;
+      if (desc && !isNaN(amount) && amount > 0) {
+        item.desc = desc;
+        item.amount = amount;
+        item.category = category;
+        saveState();
+        closeEditModal();
+        renderAll();
+      }
+    }
+
+    function setSheetFilter(filter, btn) {
+      currentSheetFilter = filter;
+      document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      renderSheet();
+    }
+
+    function renderHome() {
+      const t = getTotals();
+      document.getElementById('daysLeftLabel').textContent = t.daysLeft;
+      document.getElementById('dailyLimitVal').textContent = formatMoney(t.dailyLimit);
+      document.getElementById('freeBalanceVal').textContent = formatMoney(t.freeBalance);
+      document.getElementById('totalEarnedVal').textContent = formatMoney(t.totalEarned);
+      document.getElementById('retained10Val').textContent = formatMoney(t.retained10);
+      document.getElementById('fixedIncomeInput').value = state.fixedIncome || '';
+
+      const extraListEl = document.getElementById('extraIncomeList');
+      if (state.extraIncomes.length === 0) {
+        extraListEl.innerHTML = '<div class="empty-msg">Nenhum ganho extra neste mês.</div>';
+      } else {
+        extraListEl.innerHTML = state.extraIncomes.map(item => `
+          <div class="list-item">
+            <div>
+              <strong>${item.desc}</strong>
+              <div style="font-size:0.72rem; color:var(--text-muted);">${item.date.split('-').reverse().join('/')}</div>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span class="text-green"><strong>${formatMoney(item.amount)}</strong></span>
+              <button class="mini-icon" onclick="removeExtraIncome('${item.id}')">🗑️</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      document.getElementById('retainedMonthDetail').textContent = formatMoney(t.retained10);
+      const displayAccum = state.lastConsolidatedMonth === state.activeMonth
+        ? state.retainedAccumulated
+        : state.retainedAccumulated + t.retained10;
+      document.getElementById('retainedTotalAccum').textContent = formatMoney(displayAccum);
+
+      document.getElementById('calcEarned').textContent = formatMoney(t.totalEarned);
+      document.getElementById('calcRetained').textContent = formatMoney(t.retained10);
+      document.getElementById('calcFixedPaid').textContent = formatMoney(t.fixedPaid);
+      document.getElementById('calcDailySpent').textContent = formatMoney(t.dailySpent);
+      document.getElementById('calcFreeFinal').textContent = formatMoney(t.freeBalance);
+    }
+
+    function renderSheet() {
+      const tbody = document.getElementById('sheetBody');
+      const filtered = state.expenses.filter(item => currentSheetFilter === 'todos' || item.type === currentSheetFilter);
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="empty-msg">Nenhum lançamento encontrado.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(item => {
+        const shortDate = item.date.split('-').slice(1).reverse().join('/');
+        const typeBadge = item.type === 'fixo'
+          ? `<span class="badge badge-fixo">Fixo</span>`
+          : `<span class="badge badge-diario">Diário</span>`;
+        const statusBtn = item.paid
+          ? `<button class="pay-toggle paid" onclick="toggleExpensePaid('${item.id}')">Pago ✓</button>`
+          : `<button class="pay-toggle pending" onclick="toggleExpensePaid('${item.id}')">Pendente</button>`;
+
+        return `
+          <tr>
+            <td>${shortDate}</td>
+            <td>
+              <div style="font-weight:600;">${item.desc}</div>
+              <div style="font-size:0.7rem; color:var(--text-muted);">${typeBadge} • ${item.category}</div>
+            </td>
+            <td style="font-weight:700; white-space:nowrap;">${formatMoney(item.amount)}</td>
+            <td>${statusBtn}</td>
+            <td>
+              <div class="action-icons">
+                <button class="mini-icon" onclick="openEditModal('${item.id}')">✏️</button>
+                <button class="mini-icon" onclick="deleteExpense('${item.id}')">🗑️</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderCharts() {
+      const t = getTotals();
+      document.getElementById('chartEarned').textContent = formatMoney(t.totalEarned);
+      document.getElementById('chartRetained').textContent = formatMoney(t.retained10);
+      document.getElementById('chartFixed').textContent = formatMoney(t.fixedPaid);
+      document.getElementById('chartDaily').textContent = formatMoney(t.dailySpent);
+
+      const freePos = Math.max(0, t.freeBalance);
+      const totalBase = t.retained10 + t.fixedPaid + t.dailySpent + freePos;
+      const donutArea = document.getElementById('donutArea');
+
+      if (totalBase <= 0) {
+        donutArea.innerHTML = '<div class="empty-msg">Adicione ganhos ou gastos para visualizar o gráfico.</div>';
+      } else {
+        const slices = [
+          { label: '10% Retido', val: t.retained10, color: '#d29922' },
+          { label: 'Fixas Pagas', val: t.fixedPaid, color: '#bc8cff' },
+          { label: 'Diários', val: t.dailySpent, color: '#f85149' },
+          { label: 'Saldo Livre', val: freePos, color: '#3fb950' }
+        ];
+
+        const radius = 58;
+        const circumference = 2 * Math.PI * radius;
+        let offset = 0;
+
+        const circles = slices.map(s => {
+          const pct = s.val / totalBase;
+          const dash = pct * circumference;
+          const circle = `<circle r="${radius}" cx="75" cy="75" fill="transparent" stroke="${s.color}" stroke-width="18" stroke-dasharray="${dash} ${circumference}" stroke-dashoffset="-${offset}" />`;
+          offset += dash;
+          return circle;
+        }).join('');
+
+        const committedPct = t.totalEarned > 0
+          ? Math.min(100, Math.round(((t.retained10 + t.fixedPaid + t.dailySpent) / t.totalEarned) * 100))
+          : 0;
+
+        donutArea.innerHTML = `
+          <svg width="150" height="150" viewBox="0 0 150 150" style="transform: rotate(-90deg);">
+            <circle r="${radius}" cx="75" cy="75" fill="transparent" stroke="#28313e" stroke-width="18" />
+            ${circles}
+          </svg>
+          <div style="margin-top:-92px; margin-bottom:58px; text-align:center;">
+            <div style="font-size:1.25rem; font-weight:800;">${committedPct}%</div>
+            <div style="font-size:0.68rem; color:var(--text-muted);">Comprometido</div>
+          </div>
+          <div class="legend-grid">
+            ${slices.map(s => `
+              <div class="legend-item">
+                <span class="legend-dot" style="background:${s.color};"></span>
+                <span>${s.label}: <strong>${formatMoney(s.val)}</strong></span>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      const paidItems = state.expenses.filter(e => e.paid);
+      const totalPaid = paidItems.reduce((acc, e) => acc + Number(e.amount), 0);
+      const catMap = {};
+      paidItems.forEach(e => { catMap[e.category] = (catMap[e.category] || 0) + Number(e.amount); });
+
+      const catBarsEl = document.getElementById('categoryBars');
+      const entries = Object.entries(catMap).sort((a, b) => b[1] - a[1]);
+
+      if (entries.length === 0) {
+        catBarsEl.innerHTML = '<div class="empty-msg">Nenhum gasto pago registrado neste mês.</div>';
+      } else {
+        catBarsEl.innerHTML = entries.map(([cat, val]) => {
+          const pct = totalPaid > 0 ? Math.round((val / totalPaid) * 100) : 0;
+          return `
+            <div class="cat-bar-row">
+              <div class="cat-bar-head">
+                <span>${cat}</span>
+                <span><strong>${formatMoney(val)}</strong> (${pct}%)</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill" style="width:${pct}%;"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    function changeCalMonth(delta) {
+      calViewDate.setMonth(calViewDate.getMonth() + delta);
+      renderCalendar();
+    }
+
+    function selectCalDay(iso) {
+      selectedDateISO = iso;
+      renderCalendar();
+    }
+
+    function selectNoteSize(size, btn) {
+      selectedNoteSize = size;
+      document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('noteInput').rows = size === 'small' ? 1 : size === 'medium' ? 3 : 6;
+    }
+
+    function addDayNote() {
+      const text = document.getElementById('noteInput').value.trim();
+      if (!text) return;
+      if (!state.notes[selectedDateISO]) state.notes[selectedDateISO] = [];
+      const now = new Date();
+      const timeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+      state.notes[selectedDateISO].unshift({ id: Date.now().toString(), text, size: selectedNoteSize, time: timeStr });
+      document.getElementById('noteInput').value = '';
+      saveState();
+      renderCalendar();
+    }
+
+    function deleteDayNote(dateISO, noteId) {
+      if (!state.notes[dateISO]) return;
+      state.notes[dateISO] = state.notes[dateISO].filter(n => n.id !== noteId);
+      if (state.notes[dateISO].length === 0) delete state.notes[dateISO];
+      saveState();
+      renderCalendar();
+    }
+
+    function renderCalendar() {
+      const year = calViewDate.getFullYear();
+      const month = calViewDate.getMonth();
+      document.getElementById('calMonthTitle').textContent = calViewDate.toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' });
+
+      const firstDayWeek = new Date(year, month, 1).getDay();
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const todayISO = getTodayISO();
+
+      const dows = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
+      let html = dows.map(d => `<div class="cal-dow">${d}</div>`).join('');
+
+      for (let i = 0; i < firstDayWeek; i++) html += `<div class="cal-day empty"></div>`;
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const iso = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+        const isToday = iso === todayISO ? 'today' : '';
+        const isSelected = iso === selectedDateISO ? 'selected' : '';
+        const hasNote = state.notes[iso] && state.notes[iso].length > 0 ? 'has-note' : '';
+        html += `<div class="cal-day ${isToday} ${isSelected} ${hasNote}" onclick="selectCalDay('${iso}')">${day}</div>`;
+      }
+
+      document.getElementById('calGrid').innerHTML = html;
+      document.getElementById('selectedDateLabel').textContent = selectedDateISO.split('-').reverse().join('/');
+
+      const notesListEl = document.getElementById('dayNotesList');
+      const dayNotes = state.notes[selectedDateISO] || [];
+
+      if (dayNotes.length === 0) {
+        notesListEl.innerHTML = '<div class="empty-msg">Nenhuma nota registrada neste dia.</div>';
+      } else {
+        const sizeLabels = { small: 'Pequena', medium: 'Média', large: 'Grande' };
+        notesListEl.innerHTML = dayNotes.map(n => `
+          <div class="note-card ${n.size}">
+            <div class="note-meta">
+              <span>${sizeLabels[n.size] || 'Nota'} • ${n.time}</span>
+              <button class="mini-icon" onclick="deleteDayNote('${selectedDateISO}', '${n.id}')">🗑️</button>
+            </div>
+            <div style="white-space: pre-wrap;">${n.text}</div>
+          </div>
+        `).join('');
+      }
+    }
+
+    function openBackupModal() { document.getElementById('backupModal').classList.add('open'); }
+    function closeBackupModal() { document.getElementById('backupModal').classList.remove('open'); }
+
+    function exportBackup() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `meu-financeiro-backup-${getTodayISO()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importBackup(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const imported = JSON.parse(e.target.result);
+          if (imported && typeof imported === 'object') {
+            state = { ...state, ...imported };
+            saveState();
+            renderAll();
+            closeBackupModal();
+            alert('Backup restaurado com sucesso!');
+          }
+        } catch (err) {
+          alert('Arquivo inválido.');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function updateOnlineStatus() {
+      const pill = document.getElementById('connStatus');
+      const text = document.getElementById('connText');
+      if (navigator.onLine) {
+        pill.classList.remove('offline');
+        text.textContent = 'Online';
+      } else {
+        pill.classList.add('offline');
+        text.textContent = 'Offline';
+      }
+    }
+
+    window.addEventListener('online', updateOnlineStatus);
+    window.addEventListener('offline', updateOnlineStatus);
+
+    function renderAll() {
+      renderHome();
+      renderSheet();
+      renderCharts();
+      renderCalendar();
+    }
+
+    loadState();
+    document.getElementById('btnPrivacy').textContent = state.privacyMode ? '🙈' : '👁️';
+    updateOnlineStatus();
+    renderAll();
+  </script>
+</body>
+</html>
